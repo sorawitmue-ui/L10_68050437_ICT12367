@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>แบบฟอร์มบันทึกข้อมูลประชากร</title>
+{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<div class="p-5 text-white text-center"
+     style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');
+     background-size:cover; background-position:center;">
+    <h2>ยินดีต้อนรับสู่เว็บไซต์ของรายวิชา ICT12367</h2>
+</div>
+
+<br>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            แบบฟอร์มบันทึกข้อมูลประชากร
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">ชื่อประชากร</label>
+                    <input type="text" class="form-control" name="name"
+                    placeholder="กรุณากรอกชื่อ-นามสกุล">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">อายุ</label>
+                    <input type="number" class="form-control" name="age"
+                    placeholder="กรอกข้อมูลอายุเป็นตัวเลข">
+                </div>
+
+                <button class="btn btn-success">บันทึกข้อมูล</button>
+                <button type="reset" class="btn btn-danger">ล้างข้อมูล</button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
